@@ -1,0 +1,745 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Uniform Mayer coefficients and partition function zeros for high-dimensional hard spheres},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Mayer coefficients and zeros for hard spheres}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\wedgeSet}{\mathcal A}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\degree}{\operatorname{deg}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad STATISTICAL MECHANICS
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Uniform Mayer coefficients and\\partition function zeros for\\high-dimensional hard spheres\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+Scale activity by the excluded volume and let $u_d$ be the probability that two independent uniform steps in the Euclidean unit ball in dimension $d$ sum to a point in that ball. We estimate the absolute Mayer coefficient of order $m$ relative to the tree value $m^{m-2}/m!$. Its logarithm is
+$-(m-1)(m-2)u_d/(2m)+O(m(16/27)^{d/2})$,
+uniformly over \emph{all} $m\ge2$ in high dimension. The key bound from below retains the two-step factors as a change of measure and controls longer paths by conditioning on alternating edges. Consequently the logarithm of the convergence radius is $-1+u_d/2+O((16/27)^{d/2})$. The same estimate holds for the nearest zero modulus on every cubic torus of side greater than four. There the coefficient estimate holds up to $e^{cd}$ for each fixed $c>0$. A separate configuration-volume inequality relates the number of more distant zeros to optimal packing. Two families of discrete repulsive systems illustrate a limitation of inferring capacity from the expansion at zero.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+The tree bound for the activity expansion of a repulsive gas has a simple geometric explanation for hard spheres. Root a labelled tree, place its root at the origin and assign independent displacements in the exclusion ball to the edges. The tree value counts all these assignments. Additional edges in a connected graph lead to cancellations. At any fixed order in high dimensions the fraction lost tends to zero. At orders exponential in the dimension it can be close to one. To estimate a radius by coefficients we must control even this latter regime.
+
+We compute the first correction to the logarithm of the surviving fraction. Its leading term comes from paths with two edges. Longer paths must be estimated \emph{after} the short ones have been accounted for. The change of law will only involve pairs of incident tree edges. It preserves the conditional independence needed for a convolution bound on a long path.
+
+\subsection{Normalization and statements}
+Write $V_d$ for the volume of the unit ball in $\R^d$. The exclusion distance is one, so the particles have radius $1/2$. On the flat cubic torus $\R^d/L\Z^d$ with $L>4$ let $P_j$ be the probability that $j$ independent Haar points have all mutual distances at least one. Put $P_0=P_1=1$ and
+\[
+ W=\frac{L^d}{V_d},\qquad Z_{d,L}(z)=\sum_{j\ge0}P_j\frac{(Wz)^j}{j!},
+ \qquad b_{m,d,L}=\frac{1}{W}[z^m]\log Z_{d,L}(z).
+\]
+Thus $z$ is the physical activity times $V_d$. Logarithms are natural unless a base is specified. The degree of $Z_{d,L}$ is at most $2^dW$ by disjointness. We take the branch of the logarithm vanishing at zero. Set
+\[
+ T_{m,d,L}=\frac{(-1)^{m-1}m!}{m^{m-2}}b_{m,d,L},\qquad m\ge2.
+\]
+At fixed $m,d$ the coefficients stabilize as $L$ increases, by the connected graph argument below. We omit $L$ for the stabilized values. Denote the radius of $\sum_{m\ge1}b_{m,d}z^m$ by $\rad_d$ and the smallest modulus of a zero of $Z_{d,L}$ by $\rho_{d,L}$. For independent uniform unit ball steps $U_i$ set
+\[
+ p_j=\Prob\bigl(\abs{U_1+\cdots+U_j}<1\bigr),\qquad
+ u_d=p_2,\qquad v_d=(16/27)^{d/2},\qquad a_m=\frac{(m-1)(m-2)}{2m}.
+\]
+The triangle probability satisfies
+\begin{equation}\label{triangle}
+ u_d=\tfrac32 I_{3/4}\bigl((d+1)/2,1/2\bigr)
+ \sim \frac{3\sqrt3}{\sqrt{2\pi d}}\left(\frac34\right)^{d/2},
+ \qquad v_d=o(u_d),
+\end{equation}
+where $I$ denotes the regularized incomplete beta function.
+
+\begin{theorem}\label{mayer}
+There are absolute constants $C,d_0$ such that for all $d\ge d_0$ and every integer $m\ge2$,
+\begin{equation}\label{uniform}
+ \abs{\log T_{m,d}+a_m u_d}\le C m v_d .
+\end{equation}
+For each fixed $c>0$ the same inequality holds for $T_{m,d,L}$ when $L>4$ and $2\le m\le e^{cd}$, with $C,d_0$ allowed to depend only on $c$.
+\end{theorem}
+
+In particular, for $d\to\infty$ and any $m=m(d)\ge2$, $m u_d\to\lambda<\infty$ implies $T_{m,d}\to e^{-\lambda/2}$. If $m u_d\to\infty$ then $\log T_{m,d}\sim-mu_d/2$. An error tending to zero in the logarithm itself would require more when $m v_d$ is large.
+
+\begin{theorem}\label{radius}
+For each $d\ge1$, $-\rho_{d,L}$ is a zero and $\rho_{d,L}\to\rad_d$ as $L\to\infty$. As $d\to\infty$,
+\begin{equation}\label{radii}
+ \log\rad_d=-1+u_d/2+O(v_d),\qquad
+ \log\rho_{d,L}=-1+u_d/2+O(v_d),
+\end{equation}
+with absolute constants, uniformly for $L>4$.
+\end{theorem}
+
+We also bound the number of zeros in a shrinking interval of moduli in Proposition~\ref{edge}. A separate question concerns extremely large moduli. Define
+\[
+ C_{d,L}(R)=W^{-1}\#\{\alpha:Z_{d,L}(\alpha)=0,\ \abs{\alpha}\le R\}
+\]
+with multiplicity. Let $\Delta_d$ be the supremum of the upper densities of all Euclidean packings of balls of radius $1/2$, with density measured in growing balls. Put $D_d=2^d\Delta_d$ and $\gamma_d=d^{-1}\log D_d$. We will also allow the centers of the measuring balls to vary, which gives the same supremum.
+
+\begin{theorem}\label{far}
+For each $d\ge1$, $b\ge3$ and $R=e^{bd}$,
+\begin{equation}\label{counts}
+ \frac{D_d}{6ed}(1-e^{\gamma_d-b})^d
+ \le\liminf_{L\to\infty} C_{d,L}(R)
+ \le\limsup_{L\to\infty} C_{d,L}(R)\le D_d .
+\end{equation}
+In particular, if $b_d\to\infty$, any choice between these spatial lower and upper limits at $R=e^{b_d d}$ recovers $\gamma_d$ up to $o(1)$ after taking the logarithm and dividing by $d$.
+\end{theorem}
+
+Theorem~\ref{far} rests on a volume comparison in the space of configurations, proved in Section~\ref{configuration}. There is a substantial gap between the scales of Theorems~\ref{radius} and~\ref{far}. The appendix gives two families of discrete systems with identical limiting coefficients at every order, obeying \eqref{uniform}, but with exponentially different capacities. They are not claimed to be Euclidean conflict systems. None of these results decides convergence of the Euclidean density exponent $1-\gamma_d/\log 2$.
+
+\subsection{Relation to earlier work}
+Classical estimates for repulsive gases include alternating signs and the tree bound. See Groeneveld~\cite{G}, Penrose~\cite{Pe} and the discussion in \cite[Remark 3.7]{NF}. We treat the Taylor series in activity. The virial series uses the density as variable. Analytic continuation along the positive activity axis, as in \cite{MP,GJ}, can extend much farther than the Taylor radius at zero. The dimensional reduction of Brydges and Imbrie~\cite[Theorem 1.1]{BI} relates the latter question to continuous branched polymers in two more dimensions.
+
+The fixed-order tree limit has a long history, including the work of Frisch, Rivier and Wyler~\cite{FRW}. The triangle integral and its asymptotics also occur in the theory of random geometric graphs~\cite{DC}. The sibling exclusion bound of Fern\'andez, Procacci and Scoppola~\cite[(4)--(11)]{FPS} already gives the upper estimate for the coefficient magnitudes used here, after an elementary estimate of the multinomial average. Its radius bound already implies the lower side of \eqref{radii} for $\rad_d$, with a smaller error. We detail this deduction in Section~\ref{siblings}. See also \cite{NF,Jansen,JK} for general repulsive interactions and convergence criteria.
+
+For the other direction we randomize the ordering in a minimum spanning tree partition, as described for fixed orders in \cite[Definition 6 and Lemma 1]{PY}. Neither the partition nor the sharp convolution inequality is new. The principal point of the argument is a lower estimate on the surviving probability with an error in its logarithm linear in the order. Section~\ref{weighted} proves this estimate in space, and Section~\ref{period} controls wraparound at exponential orders. The supplementary comparison gives further sources and normalizations.
+
+\section{Tree representations and geometric estimates}\label{tree}
+
+Expanding the product of the factors $1-\ind_{\{\dist(x_i,x_j)<1\}}$ and grouping graphs by their connected components gives the exponential formula. Thus $m! b_{m,d,L}$ is the sum over connected graphs on $[m]=\{1,\dots,m\}$ of their integrals with sign $(-1)^{\#\text{edges}}$. The integrand is the product of the edge indicators. Translation fixes the first point at zero and leaves the measure $\prod_{i=2}^m \dd x_i/V_d$. A spanning tree lifts the configuration to Euclidean space by taking the short displacement along each tree edge. All further edge tests involve at most $m-1$ displacements. For example $L>2m+4$ suffices to make all tests Euclidean. This proves stabilization. The same coefficients result from growing ordinary boxes per unit scaled volume, since a root at distance $m$ from the boundary has the full integral and the remaining boundary fraction tends to zero for fixed $m,d$.
+
+\subsection{Random edge order}
+Give the edges of the complete graph independent uniform priorities in $[0,1]$. For each order without ties, partition connected graphs according to their minimum spanning tree. A graph containing a specified tree $T$ has this tree as its minimum precisely when every additional edge has priority greater than every tree edge on the path joining its ends. Indeed a cheaper chord would permit an exchange, and in the other direction the increasing-order greedy algorithm skips every such chord.
+
+At fixed geometry only edges of length less than one are available. Given an available tree, the admissible extra edges may be added in any subset. The alternating sum vanishes unless this set of edges is empty, in which case the sum is $(-1)^{m-1}$. The integral for the tree alone makes its displacements independent uniform ball steps. There are $m^{m-2}$ trees by the Pr\"ufer code. Thus $T_{m,d,L}$ is a probability under the joint law of a uniform labelled tree, independent ball steps and independent priorities.
+
+More precisely, let $P$ run over unoriented simple tree paths of length $j\ge2$ and let $I_P$ indicate that their endpoints are at distance less than one. Each test requires that if $I_P=1$, the chord priority be \emph{less} than the largest path priority. This gives
+\begin{equation}\label{couple}
+ 0<T_{m,d,L}\le T_{m,d}\le1 .
+\end{equation}
+In particular the bound $\abs{b_{m,d,L}}\le m^{m-2}/m!$ permits termwise passage to the infinite-volume pressure near zero by dominated convergence on compact subsets of $\abs{z}<e^{-1}$. Strict positivity follows by putting all tree priorities above all chord priorities, even beyond the degree of the polynomial. The comparison uses the same tree and displacements, since periodic distance can only add close pairs. As a check of signs, $T_{3,d}=1-u_d/3$.
+
+\subsection{Two overlapping steps}
+With one step of length $r$ fixed, the second must fall in an intersection of two unit balls whose centers are $r$ apart. Bisect this lens and average its volume against the radial probability density $r\mapsto d\,r^{d-1}$ on $[0,1]$. Interchanging the integrals gives
+\[
+ u_d=2\frac{V_{d-1}}{V_d}\int_0^1
+      \min(1,(2x)^d)(1-x^2)^{(d-1)/2}\,\dd x .
+\]
+Here $V_0=1$. With $a=(d+1)/2$, substitute $t=x^2$ on each side of $1/2$. The integral including its prefactor becomes
+\[
+ \frac{V_{d-1}}{V_d}\left(2^d B_{1/4}(a,a)+B_{3/4}(a,1/2)\right),
+ \qquad B_z(a,b)=\int_0^z t^{a-1}(1-t)^{b-1}\,\dd t .
+\]
+The change $y=4t(1-t)$ in the first term makes it half of the second. Now $V_{d-1}/V_d=1/B_1(a,1/2)$. For fixed $s<1$, $s>0$, substituting $t=sy$ gives $B_s(a,1/2)\sim s^a(1-s)^{-1/2}/a$ by concentration of $ay^{a-1}\dd y$ at one. Stirling's formula gives \eqref{triangle}.
+
+Two distinct two-edge paths sharing an edge have joint closure probability $J_d$ bounded by
+\begin{equation}\label{lens}
+ J_d\le d\int_0^1 r^{d-1}(1-r^2/4)^d\,\dd r\le d(3/4)^{d-1}.
+\end{equation}
+Condition on the shared displacement. Each lens lies in a ball of radius $\sqrt{1-r^2/4}$, and the other two displacements are independent. Use monotonicity of $r(1-r^2/4)$ on $[0,1]$.
+
+\subsection{A convolution estimate}
+For $r\ge1$ put $B_r^*=(r+1)^{r-1}/r^r$. We will use the sharp equal-exponent Young inequality in the following form.
+\begin{lemma}\label{sharp}
+If $f_1,\ldots,f_r$ are bounded compactly supported probability densities on $\R^d$, $f_i\le M_i/V_d$, then
+\begin{equation}\label{density}
+ \norm{f_1*\cdots*f_r*\ind_{B(0,1)}}_\infty
+ \le (B_r^*)^{d/2}\prod_{i=1}^r M_i^{1/(r+1)}.
+\end{equation}
+In particular $p_r\le(B_r^*)^{d/2}$.
+\end{lemma}
+\begin{proof}
+Here are details of the geometric Brascamp--Lieb argument, following the heat-flow method in \cite{BCCT}. Let $H$ be the subspace of $(\R^d)^{r+1}$ on which the sum is zero, with induced Euclidean measure. Set $\eta=r/(r+1)$ and $A_i=\eta^{-1/2}\pi_i|_H$ for the coordinate projections. The orthogonal projection onto $H$ subtracts the mean, so
+\[
+ A_i A_i^*=I,\qquad \sum_i\eta A_i^* A_i=I_H.
+\]
+For bounded compactly supported nonnegative $g_i$ of positive integral, write $G_i$ for their heat evolutions with kernel $(4\pi t)^{-d/2}e^{-\abs{x}^2/(4t)}$. Put $F=\prod_i G_i(t,A_i x)^\eta$ and $w_i=(\nabla\log G_i)(t,A_i x)$. The trace identity for each $A_i$ and integration by parts give
+\[
+ \frac{\dd}{\dd t}\int_H F
+ =\int_H F\left(\sum_i\eta\abs{w_i}^2-
+                 \left|\sum_i\eta A_i^*w_i\right|^2\right)\ge0.
+\]
+Indeed $\Delta_H\log F=\sum_i\eta(\Delta\log G_i)(t,A_i x)$, and the adjoint of the isometry $x\mapsto(\sqrt\eta A_ix)_i$ is a contraction. On compact subintervals of $t>0$ the integrands and derivatives are bounded by polynomials times a Gaussian on $H$. This follows from the kernel formula, since for support radius $R_i$ the log gradient has length at most $(\abs{A_ix}+R_i)/(2t)$ and the second derivative divided by $G_i$ admits a quadratic bound.
+
+As $t\to\infty$, scale $x=\sqrt t\,y$. The equality $\sum_i\eta\abs{A_iy}^2=\abs{y}^2$ supplies Gaussian domination and $\dim H=rd$ gives limit $\prod_i(\int g_i)^\eta$. At zero use Fatou and almost everywhere convergence, since the $A_i$ are surjective. Apply the resulting inequality to $g_i(y)=f_i(\sqrt\eta\,y+z/(r+1))^{1/\eta}$ for $r+1$ functions. The convolution at $z$ is the subspace integral times $(r+1)^{-d/2}$, by the Gram determinant $(r+1)^d$ when parametrizing by the first $r$ coordinates. Including the change of scale gives
+\[
+ (f_1*\cdots*f_{r+1})(z)\le
+ (r+1)^{-d/2}\eta^{-rd/2}\prod_{i=1}^{r+1}\norm{f_i}_{1/\eta}.
+\]
+Take $f_{r+1}$ to be the ball indicator and use $\int f_i=1$ for the other factors. Their norm bounds are $(M_i/V_d)^{1/(r+1)}$. The powers of $V_d$ cancel.
+\end{proof}
+
+\subsection{Degrees around a prescribed subtree}
+Let $H$ now denote a fixed labelled tree on $r$ of the $m$ vertices. Then
+\begin{equation}\label{plant}
+ \Prob(H\subset T)=\frac{r}{m^{r-1}},\qquad
+ \sum_{a\in H}\degree_T(a)=2(r-1)+G\quad\text{on }\{H\subset T\}.
+\end{equation}
+For $r<m$ the conditional law of $G$ is $1+\operatorname{Bin}(m-r-1,r/m)$. Contract $H$. Each edge incident to the contracted vertex has $r$ choices of endpoint. In the Pr\"ufer code, the contracted letter therefore has weight $r$ and the other letters have weight one, with one extra factor $r$ from the first incident edge. This gives $r m^{m-r-1}$ extensions. For $r=m$ there is one extension and $G=0$. In particular for $t>0$
+\begin{equation}\label{expdeg}
+ \E[e^{tG/r}\mid H\subset T]\le
+ \exp\{t/r+r(e^{t/r}-1)\}\le C_t .
+\end{equation}
+Counting injective lists of $j+1$ vertices up to reversal, the expected number of paths of length $j$ is at most $m(j+1)/2$. For $j=2$ it is exactly $3a_m$.
+
+\section{The sibling bound}\label{siblings}
+
+We give the derivation to distinguish the two directions of the coefficient estimate. Root a connected graph at vertex $1$, assign the distance layers, and give each other vertex the least-labelled parent available in the previous layer. Keeping the tree, one can independently add any edges in a common layer or to the previous layer at labels greater than the chosen parent. No other additions preserve the layers and parent choices. Conversely the listed additions preserve the distances, since every edge changes layer by at most one, and they preserve the parent choices. The same cancellation as in Section~\ref{tree} applies.
+
+Retain only the prohibition of close pairs among siblings, as in \cite{FPS}. Sibling groups use disjoint sets of steps. With $g(k)$ the probability that $k$ independent ball steps have no close pair, we have
+\[
+ T_{m,d}\le\E_T\prod_{i=1}^m g(c_i),
+ \qquad c_i=N_i+\ind_{\{i=1\}},
+\]
+where $c_i$ counts children and $N_i$ counts occurrences of $i$ in the $m-2$ independent uniform Pr\"ufer letters. By the first two Bonferroni bounds, separating disjoint pairs of tests from those sharing a step,
+\begin{equation}\label{bonf}
+ 0\le g(k)-1+\binom{k}{2}u_d\le C k^4(u_d^2+J_d).
+\end{equation}
+
+We recall the needed special case of multinomial negative association~\cite{JP}. For nonnegative nonincreasing functions $f_i$ of individual counts, the expectation of their product is at most the product of their expectations. Indeed, condition on one count being $t$. The other counts have the law of the remaining number of draws from renormalized categories. Coupling these draws by prefixes of the same infinite sequence, the conditional expectation of the remaining product is nondecreasing in $t$. Its covariance with the first function is nonpositive, as seen by taking differences between independent copies. Remove that function and repeat, retaining unused categories as a single dummy category. Deterministic counts can be omitted.
+
+Apply this to $g(c_i)$. The first four factorial moments of each $N_i$ are at most one, and
+\[
+ \sum_i\E\binom{c_i}{2}
+ =\frac{(m-2)(m-3)}{2m}+\frac{m-2}{m}=a_m.
+\]
+Each marginal expectation is positive. Using $\log x\le x-1$ after \eqref{bonf} now gives
+\begin{equation}\label{upper}
+ \log T_{m,d}\le-a_m u_d+C m(u_d^2+J_d).
+\end{equation}
+This includes $m=2$. The error is $o(mv_d)$ by \eqref{triangle} and \eqref{lens}, since $3/4<\sqrt{16/27}$.
+
+There is also a direct deduction at the level of the radius. In our units the convergence criterion in \cite[(11)]{FPS} gives
+$\rad_d\ge a/\sum_{k\ge0} g(k)a^k/k!$ for $a>0$.
+At $a=1$ the denominator equals $e[1-u_d/2+O(u_d^2+J_d)]$ by \eqref{bonf}. Thus $\log\rad_d\ge-1+u_d/2-O(u_d^2+J_d)$ already follows from that criterion.
+
+\section{A lower bound by changing the step law}\label{weighted}
+
+Return to the random priorities of Section~\ref{tree}. Fix $T$ and the displacements. After integrating the independent chord priorities, the survival probability conditional on tree priorities is the product, over closed paths ($I_P=1$), of the largest priority on each path. The factors share variables. They are nonnegative and coordinatewise nondecreasing. Their joint expectation is at least the product of their expectations by positive association for a product measure. To see this, use the independent-copy covariance identity in one variable and integrate one coordinate at a time, observing that coordinate averages preserve monotonicity. For a path of length $j$ the expected maximum is $j/(j+1)$.
+
+Write $\wedgeSet$ for the set of two-edge paths of $T$, called wedges, and $X=\#\wedgeSet$. With $\Prob_0$ the independent step law on the tree, put
+\begin{equation}\label{tilt}
+ Z_2=\E_0\prod_{A\in\wedgeSet}(1-I_A/3),\qquad
+ \dd\nu=Z_2^{-1}\prod_{A\in\wedgeSet}(1-I_A/3)\,\dd\Prob_0 .
+\end{equation}
+These quantities depend on $T$. After association the wedge product is retained exactly. Apply Jensen's inequality to the longer factors under $\nu$ and to the tree average to obtain
+\begin{equation}\label{lower1}
+ \log T_{m,d}\ge \E_T\log Z_2-
+  \E_T\E_\nu\sum_{j\ge3}\log(1+1/j)
+                  \sum_{P:\,\abs{P}=j} I_P.
+\end{equation}
+Here and below $\abs{P}$ is the number of edges. Applying Jensen directly to the wedge factors would replace $1/3$ by $\log(3/2)$ in the loss, spoiling the coefficient of $u_d$.
+
+\subsection{Inserting a wedge}
+Write $B\sim A$ if two wedges share an edge, allowing $A=B$. Put $D_A=\#\{B:B\sim A\}$ and $s=3/2$.
+
+\begin{lemma}\label{insertion}
+Insert the factors in \eqref{tilt} in any order. If $\mathcal S$ is the set of earlier wedges meeting $A$ in an edge, the increase of the log of the integral on insertion of $A$ is at least
+\begin{equation}\label{insert}
+ -\frac{u_d}{3}-\frac{u_d^2}{6}
+ -\frac{u_d^2}{6}\sum_{B\in\mathcal S}s^{D_A+D_B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize the product of earlier factors outside $\mathcal S$ against $\Prob_0$ to obtain a probability $\mu$. It leaves the two steps of $A$ independent and uniform, so $\E_\mu I_A=u_d$. For each $B\in\mathcal S$, removing from this product every factor meeting $B$ restores the original mean $u_d$ of $I_B$. Restoring those at most $D_B$ factors costs at most $s^{D_B}$ in an upper bound for the mean, since each factor belongs to $[1/s,1]$. In particular $\E_\mu I_B\le s^{D_B}u_d$.
+
+Let $F=\prod_{B\in\mathcal S}(1-I_B/3)$. The current weighted mean $x$ of $I_A$ satisfies
+\[
+ 0\le x=\frac{\E_\mu I_A F}{\E_\mu F}
+ \le u_d+u_d\frac{1-\E_\mu F}{\E_\mu F}
+ \le u_d+\frac{u_d^2}{3}\sum_{B\in\mathcal S}s^{D_A+D_B}.
+\]
+We used $F\ge s^{-D_A}$ and $1-F\le\sum_{B\in\mathcal S}I_B/3$. The change is $\log(1-x/3)$. This function is decreasing with derivative of magnitude at most $1/2$ on $[0,1]$, and $\log(1-u/3)\ge-u/3-u^2/6$ there, by differentiation. This proves \eqref{insert}.
+\end{proof}
+
+The supplementary finite-sum proof of the insertion inequality can be applied to the finite law of the joint Boolean pattern $(I_A)_A$ on a fixed tree. The mean identities just used follow from independence of the original steps.
+
+Two different wedges sharing an edge have union a tree on four vertices. The sum $D_A+D_B$ is at most four times the sum of the degrees at these vertices, since each edge meets at most the sum of its endpoint degrees in wedges. For each of $O(m^4)$ ordered choices, the probability of containment is $4/m^3$ if $m\ge4$, and the conditional exponential moment is bounded absolutely by \eqref{expdeg}. For smaller $m$ there are no such pairs. Therefore
+\[
+ \E_T\sum_{\substack{A\sim B\\ A\ne B}}s^{D_A+D_B}=O(m).
+\]
+Summing \eqref{insert} and using $\E_T X=3a_m$ yields
+\begin{equation}\label{wedge}
+ \E_T\log Z_2\ge-a_m u_d-O(m u_d^2).
+\end{equation}
+This argument requires no bound on the maximum degree.
+
+\subsection{Longer paths under the changed law}
+Prescribe a path $P$ of length $j\ge3$ and condition the tree to contain it. Write $S_P=\sum_{a\in P}\degree_T(a)$. For $j=3,4$, condition further on all steps outside $P$. At most $2S_P$ wedge factors meet the path edges. The joint density on the path, relative to independent steps, is at most $s^{2S_P}$, by the same denominator bound as before. By \eqref{plant}--\eqref{expdeg}, for these fixed $j$,
+\[
+ \E_T[\E_\nu I_P\mid P\subset T]\le C p_j\le C(B_j^*)^{d/2}.
+\]
+
+For $j\ge5$ select the odd-numbered edges of $P$, numbering from either end. Their number is $k=\lceil j/2\rceil\ge3$. Condition on every unselected step in the tree. No wedge contains two selected edges, so the selected variables are conditionally independent under $\nu$. The conditional density for the edge with ends $a,b$ is bounded by $V_d^{-1}s^{\degree_T(a)+\degree_T(b)}$. Orienting the edge as required only reflects a density. Lemma~\ref{sharp} thus bounds the conditional probability of closure at any translate by
+\begin{equation}\label{alternating}
+ (B_k^*)^{d/2}s^{2S_P/(k+1)}.
+\end{equation}
+The exponent $1/(k+1)$ from the convolution is important. In \eqref{plant} take $r=j+1\le2(k+1)$. The last factor in \eqref{alternating} has bounded expectation under the conditioned tree law, uniformly in $j,m$, by \eqref{expdeg}.
+
+The numbers $B_k^*$ decrease for $k\ge1$ (the logarithmic derivative is $\log(1+1/k)-2/(k+1)<0$), and $B_k^*\le e/(k+1)$. Hence for $d\ge6$,
+\[
+ \sum_{k\ge3}(k+1)(B_k^*)^{d/2}
+ \le (B_3^*)^{d/2-3}\sum_{k\ge3}(k+1)(B_k^*)^3=O(v_d),
+ \qquad B_3^*=16/27.
+\]
+Sum first over candidate labelled paths using their inclusion probabilities. The expected count is at most $m(j+1)/2$ and each $k$ in \eqref{alternating} corresponds to at most two lengths $j$. The long-path term in \eqref{lower1} is therefore $O(mv_d)$. Together with \eqref{wedge} and \eqref{upper} this proves \eqref{uniform}.
+
+Finally $(m^{m-2}/m!)^{1/m}\to e$. Taking the upper limit of the $m$th roots at each fixed $d\ge d_0$ in \eqref{uniform}, using $a_m/m\to1/2$, proves the first asymptotic formula in \eqref{radii} by Cauchy--Hadamard.
+
+\section{Finite periods and zeros near the convergence circle}\label{period}
+
+\subsection{Wraparound}
+The upper bound follows from \eqref{couple}. For the lower estimate use \eqref{lower1} with periodic closure tests. For lengths two and three, $L>4$ excludes any extra closure. The law $\nu$ and \eqref{wedge} thus remain unchanged.
+
+Fix $c>0$, and choose an integer $h\ge4$ so large that
+\begin{equation}\label{h}
+ e^{2c}\sqrt{B_h^*}<\sqrt{16/27}.
+\end{equation}
+For any fixed $4\le j\le 2h-2$ use the full path density bound $s^{2S_P}$ as for lengths three and four. The tree average of this bound conditional on containment is at most a constant depending on $h$. A possible period translate satisfies $\abs{Lz}\le j+1$ for $z\in\Z^d$. At most $(j+1)^2/16$ coordinates can be nonzero and each has magnitude at most $(j+1)/4$. Thus there are at most $C_h d^{C_h}$ translates. The independent-step bound at each translate is $(B_j^*)^{d/2}$. Since $B_4^*=125/256<16/27$, the total contribution of these lengths is $o(mv_d)$ using the path count in Section~\ref{tree}. Length three contributes $O(mv_d)$.
+
+For $j\ge2h-1$, fix the whole tree and denote its maximum degree by $M$. Select edges $1,3,\ldots,2h-1$ of a given path and fix all other steps. The sum of the fixed steps along the path may be an arbitrary shift. The possible period points lie in a translated ball of radius $h+1$. Subtracting one such point if there is any, the differences have norm at most $2h+2$. The same polynomial bound on their number follows, independent of the shift. The selected steps are conditionally independent, each with density at most $s^{2M}/V_d$. The bound per translate from Lemma~\ref{sharp} is $(B_h^*)^{d/2}s^{2Mh/(h+1)}$.
+
+There are fewer than $m^2$ paths in a fixed tree, and
+\[
+ \E_T s^{2M}\le \sum_{a=1}^m \E_T s^{2\degree_T(a)}\le C m,
+\]
+because $\degree_T(a)$ has law $1+\operatorname{Bin}(m-2,1/m)$. Thus these lengths contribute at most $C_h d^{C_h}m^3(B_h^*)^{d/2}=o(mv_d)$ for $m\le e^{cd}$ by \eqref{h}. This proves the finite-volume claim of Theorem~\ref{mayer}.
+
+\subsection{The nearest modulus}
+Write $\rho=\rho_{d,L}$ and list the polynomial zeros as $\alpha_i$ with multiplicity. Factorization gives
+\begin{equation}\label{roots}
+ b_{m,d,L}=-\frac{1}{mW}\sum_i\alpha_i^{-m},\qquad
+ m\abs{b_{m,d,L}}\le 2^d\rho^{-m}.
+\end{equation}
+The Taylor radius of the log is $\rho$, since there is a logarithm on the zero-free disk and its derivative has poles at the zeros. By \eqref{couple} we have $\rho\ge\rad_d$. In particular $\rad_d$ is finite, and it is positive by the tree bound. The coefficients of $-\log Z_{d,L}(-z)$ are nonnegative. It has a singularity at the positive point $\rho$ by Pringsheim's theorem. Indeed, analyticity there would give convergence of every differentiated sum there by monotone convergence from the left. Expanding a little farther to the right around $\rho$ and interchanging the nonnegative sums would give convergence of the original series beyond its radius. Thus $-\rho$ is a zero.
+
+For fixed $d,m$, take $L>2m+4$ in \eqref{roots}. Then
+\[
+ \limsup_{L\to\infty}\rho_{d,L}\le
+             (2^d/(m\abs{b_{m,d}}))^{1/m}.
+\]
+Let $m$ run along a sequence attaining the upper limit of the coefficient roots to obtain convergence to $\rad_d$. For uniformity in $L$ at large $d$, take $c=2/5$ and $m=\lfloor e^{2d/5}\rfloor$ in Theorem~\ref{mayer}. Stirling gives
+\begin{equation}\label{stir}
+ \log(m\abs{b_{m,d,L}})=m-\tfrac32\log m+\log T_{m,d,L}+O(1).
+\end{equation}
+Now $(d+\log m)/m=o(v_d)$. Substituting in \eqref{roots} gives the upper bound in \eqref{radii}, and $\rho\ge\rad_d$ gives the lower bound. This completes Theorem~\ref{radius}.
+
+\subsection{How much mass lies near the edge?}
+Write $C(R)=C_{d,L}(R)$ and let
+\[
+ J(R)=\frac1W\sum_i\log^+(R/\abs{\alpha_i}),\qquad
+ \log^+t=\max(0,\log t).
+\]
+The angular mean of $W^{-1}\log\abs{Z_{d,L}}$ on the circle of radius $R$ equals $J(R)$ by Jensen's formula, or by integrating one linear factor at a time. A zero on the circle contributes an integrable logarithmic singularity. The coefficients of $Z$ are nonnegative and $P_j\le1$, so
+\begin{equation}\label{J}
+ 0\le J(R)\le W^{-1}\log Z_{d,L}(R)\le R,\qquad C(R)\le J(eR)\le eR .
+\end{equation}
+
+\begin{proposition}\label{edge}
+There exist absolute $d_1,m_0$ and $\kappa>0$ such that, for $d\ge d_1$, $L>4$ and integers $m_0\le m\le v_d^{-1}$,
+\[
+ C\bigl(\rho\exp(3\log m/m)\bigr)\ge\kappa m^{-3/2}.
+\]
+For any fixed $R>e^{-1}$, $C(R)$ is bounded away from zero uniformly in $L>4$ for large $d$. For fixed $0<R<e^{-1}$ it eventually vanishes.
+\end{proposition}
+\begin{proof}
+By \eqref{roots} and \eqref{J}, for $m\ge2$,
+\[
+ m\abs{b_{m,d,L}}\le C(R)\rho^{-m}+
+ \int_{(R,\infty)} t^{-m}\,\dd C(t)
+ \le C(R)\rho^{-m}+\frac{em}{m-1}R^{1-m}.
+\]
+The last step writes $t^{-m}=\int_t^\infty m x^{-m-1}\dd x$. By \eqref{stir} and the two theorems, $m\abs{b_{m,d,L}}\rho^m\ge c_0m^{-3/2}$ for an absolute $c_0>0$ throughout the stated range, since $mv_d\le1$ and $m/2-a_m=O(1)$. For the stated choice of $R$ the tail bound times $\rho^m$ is $O(m^{-3})$. Choose $m_0$ large enough. For fixed $R>e^{-1}$ choose a sufficiently large fixed integer $m$ first and then let $d$ increase. The last assertion follows directly from \eqref{radii}.
+\end{proof}
+
+\section{Volume of the configuration space}\label{configuration}
+
+We next compare configuration probabilities at different separations. This argument does not use the Mayer estimates. Write $P_K(a)$ for the probability with required separation $a$ on the same torus, so $P_K=P_K(1)$.
+
+\begin{theorem}\label{volume}
+Assume a configuration of $K\ge1$ points with separation at least $\sigma>0$ exists on the torus. For $0<t<1$ and $b\ge0$ one has
+\begin{equation}\label{comparevol}
+ P_K\!\left(\sqrt{(1-t)^2\sigma^2+t^2 b^2}\right)
+ \ge t^{d(K-1)}P_K(b).
+\end{equation}
+In particular $P_K(r\sigma)\ge(1-r)^{d(K-1)}$ for $0<r<1$.
+\end{theorem}
+\begin{proof}
+The assertion is immediate for $K=1$. Lift a reference configuration to $X\in(\R^d)^K$ and let $\mathcal O$ be the union of all its label permutations and their translates by $\Lambda=(L\Z^d)^K$. Write $D$ for the diagonal subspace of common translations, $\Pi$ for orthogonal projection onto $D$, and $U=I-\Pi$. The set $U\mathcal O$ is locally finite, being contained in a finite union of translates of $(L/K)\Z^{dK}$. Thus for almost every $y$ there is a unique nearest point $q$ to $Uy$ in $U\mathcal O$. The exceptional set is contained in countably many bisector hyperplanes. Put
+\[
+ x=\Pi y+q,\qquad z=(1-t)x+t y .
+\]
+Then $x$ is nearest to $y$ in $\mathcal O+D$. The strict nearest cell in $D^\perp$ for $q$ is convex and contains $q$, so $Uz$ is in that same cell and $\Pi z=\Pi y$. We recover $q$ and then $y$ from $z$. The map commutes with all translations by $\Lambda$, hence is also almost everywhere injective modulo $\Lambda$. On each piece its linear part is $\Pi+tU$, of determinant $t^{d(K-1)}$. One may intersect pieces with a fundamental region and cut the images back into that region to obtain this same volume ratio on the quotient.
+
+Fix $i\ne j$ and $v\in L\Z^d$. An alternative point in $\mathcal O+D$ is obtained by replacing $x_i,x_j$ by $x_j-v,x_i+v$. Its increase in squared distance from $y$ is
+\[
+ 2\ip{x_i-x_j+v}{y_i-y_j+v}\ge0.
+\]
+Consequently, with the \emph{same} $v$ in all terms,
+\[
+ \abs{z_i-z_j+v}^2\ge
+ (1-t)^2\abs{x_i-x_j+v}^2+t^2\abs{y_i-y_j+v}^2 .
+\]
+For $y$ at separation $b$ or more, the terms on the right have the required lower bounds for every $v$. Comparing volumes proves \eqref{comparevol}. Take $b=0$, $t=1-r$ for the last assertion.
+\end{proof}
+
+Equality in the last assertion occurs for $d=1$, $L=K>4$ and $\sigma=1$. Rotate the first point to zero and order the others. The circular gaps are uniform on the simplex of positive gaps summing to $K$. Subtracting $r$ from every gap scales its volume by $(1-r)^{K-1}$. The use of a best matching modulo common translation in \eqref{comparevol} differs from requiring one point per contracted cell, as in the cell construction discussed in \cite[Section 4.1]{JJP}. For $K$ disjoint cells each of relative volume $t^d/K$, the probability of exactly one point in each is $K!K^{-K}t^{dK}$. For a different canonical estimate involving a density certificate and an insertion cost see \cite{Davis}.
+
+\subsection{From one configuration to many}
+We include the approximation of arbitrary packings. In fixed dimension the number of centers in a ball times $2^{-d}V_d$ differs from its packed volume by at most the volume of a boundary layer of bounded width. Tile space by half-open cubes of a fixed side $S$ and take a ball of large radius $R$ realizing a density close to a given upper density. The total volume of cubes meeting the ball is at most $V_d(R+\sqrt d S)^d$. Some cube therefore has center intensity at least the ball's intensity times $(R/(R+\sqrt d S))^d$. Repeat its centers with cubic period $S+1$ to preserve separation. Let $R$ grow first and then $S$. This proves that periodic center intensities times $V_d$ have supremum $D_d$, for either convention on measuring balls. In particular
+\[
+ 1\le D_d\le 2^d,\qquad \degree Z_{d,L}\le W D_d .
+\]
+For the lower bound a maximum-cardinality unit-separated set in a fixed torus covers it by unit balls, and can be lifted periodically.
+
+\begin{corollary}\label{prob}
+Fix $d$, $0<\lambda<1$, $a=D_d\lambda^d$ and $K=\lfloor aW\rfloor$. Then
+\begin{equation}\label{probability}
+ \liminf_{L\to\infty} K^{-1}\log P_K\ge d\log(1-\lambda),
+ \qquad \lim_{L\to\infty} W^{-1}\degree Z_{d,L}=D_d .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose $\lambda<r<1$ and a fixed periodic packing whose intensity times $V_d$ is strictly greater than $a/r^d$. In a box of side $rL$ keep only centers at distance at least $1/2$ from the faces. For all sufficiently large $L$ there are at least $K$, by periodicity. Across opposite faces the gap is at least one. Choose $K$ and dilate by $1/r$ to obtain separation $1/r$ on the torus of side $L$. Theorem~\ref{volume} gives $P_K\ge(1-r)^{d(K-1)}$. Take the lower limit and then $r\downarrow\lambda$. Positivity implies that the degree is at least $K$ eventually. Let $\lambda\uparrow1$ for the second conclusion.
+\end{proof}
+
+\subsection{A consequence for positive pressure}
+For $z>0$ let $p_d(z)=\lim_{L\to\infty}W^{-1}\log Z_{d,L}(z)$. For clarity, the limit exists by partitioning ordinary boxes into cubes of any fixed side and a remainder of vanishing volume fraction. Dropping cross constraints and using the ideal gas bound on the remainder shows that the upper limit of ordinary box pressure is bounded by the pressure of every fixed cube, and hence by their infimum. Here the ordinary box uses Lebesgue integrals with activity $z/V_d$. The torus partition function lies between the ordinary ones for sides $L-1$ and $L$, by restricting centers to a margin of $1/2$ in the first comparison. Thus the limits agree.
+
+Keeping the $K$th term and using \eqref{probability} and Stirling gives
+\[
+ p_d(z)\ge a\big[1+\log(z/a)+d\log(1-\lambda)\big].
+\]
+On the other hand write $p_L=W^{-1}\log Z_{d,L}$ and $c=zp_L'(z)$ for the mean particle count divided by $W$. Removing one marked particle shows $c/z$ equals the expected insertable volume fraction. Indeed differentiation leaves an extra uniform point to test against the remaining configuration. A union bound gives $c/z\ge1-c$ and of course $c\le\min(z,D_d)$. Convexity of $p_L$ in $\log z$ (second derivative the count variance divided by $W$) yields
+\[
+ p_L(z)\le p_L(c)+c\log(z/c)\le c(1+\log(z/c))
+ \le D_d[1+\log(1+z)].
+\]
+For $z=e^{bd}$ choose $\lambda=(1+e^{\gamma_d-b})^{-1}$ in the lower bound. The bracket then equals one. Hence
+\[
+ \gamma_d-\log(1+e^{\gamma_d-b})\le\frac{\log p_d(e^{bd})}{d}
+ \le\gamma_d+\frac{\log(1+\log(1+e^{bd}))}{d}.
+\]
+For $b=b_d\to\infty$ with $\log(1+b_d)=o(d)$ this recovers the exponent. The counting argument below removes that last restriction.
+
+\section{Counting at large radii}\label{distant}
+
+\begin{proof}[Proof of Theorem~\ref{far}]
+For $0<\delta<R$, \eqref{J} implies
+\begin{equation}\label{Jdiff}
+ J(R)\le J(\delta)+C(R)\log(R/\delta)
+ \le\delta+C(R)\log(R/\delta).
+\end{equation}
+Write $D=D_d$, $l=\degree Z_{d,L}$ and $A_K=[z^K]Z_{d,L}$. By expanding the product over the zeros,
+\[
+ A_K R^K\le\binom lK\prod_i\max(1,R/\abs{\alpha_i})=\binom lK e^{WJ(R)} .
+\]
+This uses an absolute bound on every elementary symmetric term and works for complex zeros. In particular it avoids interpreting complex power sums as moments of moduli. Take $K$ as in Corollary~\ref{prob}. For all large $L$, $1\le K\le l\le WD$. Use $\binom lK\le(eWD/K)^K$ and $A_K=P_KW^K/K!$. Stirling's formula and the corollary give
+\begin{equation}\label{Jlow}
+ \liminf_{L\to\infty}J(R)
+ \ge D\lambda^d\big[\log(R/D)+d\log(1-\lambda)\big].
+\end{equation}
+
+Let $R=e^{bd}$, $x=b-\gamma_d>2$ and $\lambda=(1-e^{-x})e^{-1/d}$. The bracket equals
+\[
+ d\log\big[1+(e^x-1)(1-e^{-1/d})\big]
+ \ge\log\big[1+(e^x-1)(1-e^{-1})\big]
+ \ge x+\log(1-e^{-1}).
+\]
+Indeed $1-e^{-1/d}\ge(1-e^{-1})/d$, and then use Bernoulli's inequality. With $\delta=D\lambda^d/2$ the lower limit of $J(R)-\delta$ is at least $D\lambda^d x/2$, since $x>2$. Also
+\[
+ \log(R/\delta)=d[x-\log(1-e^{-x})]+1+\log 2\le3dx .
+\]
+Equation~\eqref{Jdiff} now gives the lower bound in \eqref{counts}, and the upper bound follows from the degree estimate. If $C_d(R)$ is any value between the spatial lower and upper limits, then
+\[
+ 0\le\gamma_d-\frac{\log C_d(e^{bd})}{d}
+ \le-\log(1-e^{\gamma_d-b})+\frac{\log(6ed)}{d}.
+\]
+This proves the final assertion since $\gamma_d\le\log2$.
+\end{proof}
+
+One can also recover the fraction of the total mass at faster growth rates. Take $\lambda=1-1/(db)$ and $\delta=1$ in \eqref{Jlow} and \eqref{Jdiff} to get
+\[
+ \frac{\liminf_{L\to\infty}C_{d,L}(e^{bd})}{D_d}
+ \ge (1-1/(db))^d\left[1-\frac{\gamma_d+\log(db)}{b}\right]
+             -\frac{1}{db D_d}.
+\]
+The right side tends to one if $b/\log(d+1)\to\infty$. Neither this estimate nor \eqref{counts} presupposes a limiting distribution of zeros. Proposition~\ref{edge} gives no such control at these radii.
+
+\appendix
+\section{What local data can miss in a repulsive system}\label{models}
+
+This appendix gives a limitation on possible deductions from the preceding estimates. Local convergence with unequal independence ratios is familiar for regular graphs and bipartite regular graphs~\cite[p.~3]{ACFK}. For related continuity results on holomorphic moments see \cite{CF}. We use incidence structures to tune the first correction and its remainder at the same time. The models share their exact limiting coefficients with one another. Agreement with Euclidean hard spheres is only at the precision of \eqref{uniform}.
+
+\subsection{Two partition systems}
+Use $n$ as a scaling parameter, with no assumed geometric realization. For integers $d,k\ge2$ let $q=d(k-1)+1$. Partition $N$ sites, $k\mid N$, into groups of size $k$ in each of $d$ layers. A set is admissible if it uses at most one site of each group. Equivalently the sites are edges of a $d$-uniform hypergraph whose vertices are the groups, with degree $k$. Parallel edges are allowed. Let $a$ be the maximum admissible size. In this appendix write
+\[
+ W=N/q,\qquad D=a/W,\qquad
+ Z(z)=\sum_{I\text{ admissible}}(z/q)^{\abs I}
+      =\sum_{j\ge0} P_j(Wz)^j/j!.
+\]
+Here $P_j$ is the probability that independent uniform draws with replacement are distinct and admissible. Each site conflicts with at most $q$ sites including itself. A maximal set covers the sites by its conflicts. One layer bounds its size from above, so $1\le D\le q/k\le d$.
+
+\begin{proposition}\label{counter}
+Let $c_2=\tfrac12\log(4/3)$. For each sufficiently large $n$ there are two sequences of partition systems with $N\to\infty$, called $H$ and $S$, with the following properties.
+\begin{enumerate}
+\item Their limits $b_m=\lim W^{-1}[z^m]\log Z$ agree for every $m$. The normalized magnitudes $T_m=m!\abs{b_m}/m^{m-2}$ satisfy
+$\abs{\log T_m+a_m u_n}\le C m v_n$ for every $m\ge2$, with $C$ absolute. The nearest zero moduli converge to the same radius.
+\item Their limiting capacities $D_H,D_S$ satisfy
+$n^{-1}\log D_H\to c_2$ and $n^{-1}\log D_S\to0$. By taking disjoint unions one can prescribe $n^{-1}\log\lim_{N\to\infty}D$ arbitrarily in any fixed compact subinterval of $(0,c_2)$ for large $n$, keeping all the same limiting coefficients.
+\item Every finite system in these sequences and their unions satisfies $P_K^{1/K}\ge(1-\lambda)^n$ for $0<\lambda<1$ and integers $1\le K\le a\lambda^n$. The normalized number of zeros in the disk of radius $e^{bn}$, for fixed $b\ge3$, determines $n^{-1}\log D$ up to $o(1)$.
+\end{enumerate}
+\end{proposition}
+
+We prove the proposition in stages. First fix $d,k$. For $H$, preassign $k$ colors in equal numbers. In each layer assign the sites of each color to the $N/k$ group indices by independent uniform bijections. Each group has all colors, so $D_H=q/k$. For $S$ use independent uniform partitions, without a coloring constraint. For $t\le N/k$ specified sites, the probability of distinct groups in a layer is
+\[
+ \prod_{i=0}^{t-1}\frac{N-ki}{N-i}
+ \le\exp\bigl(-(k-1)t(t-1)/(2N)\bigr).
+\]
+Thus the expected number of admissible sets of size $t$ is at most
+\[
+ \exp\left(t\left[\log(eN/t)-(q-1)(t-1)/(2N)\right]\right).
+\]
+Take $t=\lceil4N\log q/(q-1)\rceil$ for large $q$. If $t>N/k$ no such set exists. Otherwise the bracket tends to $\log(e(q-1)/(4\log q))-2\log q<0$, and we obtain $D\le5\log q$ with probability tending to one.
+
+In both models almost all sites have a tree as their neighborhood of any fixed radius in the bipartite incidence graph of sites and groups, along suitable deterministic sequences. Indeed, expose the neighborhood by revealing unused matches of the bijections (for $S$, a uniform bijection to the group slots in each layer). For fixed radius and fixed $d,k$, the number of exposures is bounded independently of $N$. Excluding the edge just traversed and already exposed matches, each new match has a uniform unused endpoint in a pool of size at least $N/k-O(1)$. At most a bounded number cause a collision with a previously seen node. Thus a given site fails with probability $O(1/N)$, with constants allowed to depend on $d,k$ and the radius. Markov's inequality and diagonal selection give the sequences, imposing the size bound for $S$ at the same time. Pass to a further subsequence so that $D$ for $S$ has a limit $D_S$.
+
+\subsection{The common series}
+We give the recursion in detail since finite systems may have repeated incidences. See \cite{SYZ} for the hypertree recursion and related reductions. Write $\lambda=z/q$ for the site weight in this subsection. In an induced system let $R_v$ be the ratio of the weight of configurations containing $v$ to that of configurations omitting it. Delete $v$ and then forbid the other members of each incident group in sequence. Let $C$ consist of the members still present at the step for that group. Since at most one may be present, the partition function before forbidding $C$ divided by that after forbidding $C$ equals $1+\sum_{u\in C}R'_u$. Here the ratio for $u$ is computed at that step after deleting $C\setminus\{u\}$. Consequently
+\[
+ R_v=\lambda\prod_C(1+\textstyle\sum_{u\in C}R'_u)^{-1}.
+\]
+A child has at most $d-1$ active groups left and at most $k-1$ other sites in each. For $\lambda=-w$ every $-R_v$ is a nonnegative formal series in $w$, by induction on the number of remaining sites. These series are bounded coefficientwise by the full branching recursion, as are the negatives of the occupation probabilities $R_v/(1+R_v)$.
+
+On the infinite biregular incidence tree let $x$ be the ratio with a parent group removed. The zero-constant-term formal solution and the occupation at the root satisfy
+\[
+ x=\lambda(1+(k-1)x)^{-(d-1)},\qquad
+ \theta=\frac{x}{1+kx},
+\]
+since the root ratio is $x/(1+(k-1)x)$. Each level of recursion costs at least one power of $w$. When the incidence ball of radius $2m+2$ is a tree, no earlier deletion affects a forward branch up to depth $m$, so the coefficients through order $m$ coincide. The coefficientwise bound applies also at bad sites. As $z(\log Z)'$ is the sum of site occupations, averaging gives
+\begin{equation}\label{series}
+ \sum_{m\ge1}m b_m z^m=q\theta,\qquad
+ 0\le(-1)^{m-1}W^{-1}[z^m]\log Z\le\abs{b_m}.
+\end{equation}
+
+Put $s=k-1$. Lagrange inversion of the negative-weight recursion gives
+\[
+ m\abs{b_m}=\frac{q^{1-m}}m[t^{m-1}](1-kt)^{-2}(1-st)^{-m(d-1)} .
+\]
+Expand $(1-kt)^{-2}=\sum_{h\ge0}(h+1)t^h(1-st)^{-2-h}$. The indicated coefficient becomes
+\[
+ \sum_{h=0}^{m-1}(h+1)s^{m-1-h}\binom{md}{m-1-h}.
+\]
+Let $A_m$ be its ratio to the $h=0$ term. Each step down in the binomial coefficient has ratio at most $1/(d-1)$, hence
+\[
+ 1\le A_m\le(1-1/(s(d-1)))^{-2}\qquad\text{if }s(d-1)\ge2.
+\]
+In this range $\log A_m=O(1/q)$ uniformly. Simplifying factorials,
+\begin{align}
+ T_m&=A_m(1-1/q)^{m-1}\prod_{i=0}^{m-2}(1-i/(md)),\notag\\
+ \log T_m&=-a_m/d+O(m/d^2+m/q).\label{modelcoeff}
+\end{align}
+The second line uses $i/(md)\le1/d\le1/2$.
+
+The common radius is
+\[
+ R_0=\frac{q(d-1)^{d-1}}{(k-1)d^d}.
+\]
+Indeed the sum of the logarithms of the product divided by $m$ tends to $\int_0^1\log(1-y/d)\,\dd y=-1-(d-1)\log(1-1/d)$, and the tree factor has root limit $e$. The zero-free disk bound in finite volume agrees on the common domain with \cite[Theorem 1.2]{WWF}, by $z=-q/x^d$ in the hypergraph matching polynomial. It also follows directly from \eqref{series}. As in Section~\ref{period} the nearest modulus is attained on the negative real axis. Since $a/W\le d$, the finite coefficient bound from the power sums is $m\abs{W^{-1}[z^m]\log Z}\le d\,\rho^{-m}$. Take $N\to\infty$ first for fixed $m$, then the coefficient root limit, to get $\rho\to R_0$.
+
+\subsection{Calibration and capacity}
+Now take $d$ nearest to $1/u_n$ and $k=\lceil e^{3n/20}\rceil$. Then $1/d=u_n+O(u_n^2)$, $(\log d)/n\to c_2$ and $(\log q)/n\to c_2+3/20$. Both $2c_2$ and $c_2+3/20$ exceed $\tfrac12\log(27/16)$. Equation~\eqref{modelcoeff} proves the claimed error for all orders. At each fixed $n$ one could in addition select sufficiently large finite systems to approximate the first $\lfloor e^{n^2}\rfloor$ coefficients to relative error $e^{-n}$. This is a choice of size, with no uniformity over small volumes.
+
+The capacity limits follow from $D_H=q/k$ and $1\le D_S\le5\log q$. Replicate members of the two sequences in disjoint unions so the fraction of sites in $H$ tends to $t\in[0,1]$. Logarithmic coefficients and $D$ both average with these weights. For a prescribed sequence $g_n$ in the stated interval take
+\[
+ t=(e^{ng_n}-D_S)/(D_H-D_S),
+\]
+which belongs to $[0,1]$ eventually. For instance, $g_n=0.08+0.02\sin(\log\log n)$ and $g_n=0.08$ give identical limiting series at each $n$, while only the latter exponent converges. The former has upper and lower limits $0.10$ and $0.06$ since the phase diverges with increments tending to zero.
+
+Finally, for $\lambda\le1/2$ and $K\le a\lambda^n$, each successive draw, conditional on success so far, succeeds with probability at least $1-D\lambda^n\ge1-\lambda$, since $d\,2^{1-n}\le1$ eventually. For $\lambda\ge1/2$ count only ordered choices in a fixed maximum set. The geometric mean of the first $K$ terms of $a,a-1,\ldots,1$ is at least that of all $a$, so
+\[
+ P_K^{1/K}\ge (a!)^{1/a}/N\ge a/(eN)\ge1/(eq)
+                  \ge2^{-n}\ge(1-\lambda)^n
+\]
+for large $n$, using $c_2+3/20<\log 2$. These arguments hold also for the disjoint unions. With the same definitions of $C,J$ as for the torus, \eqref{J} still holds. The leading coefficient is at least $q^{-a}$, so the product of the zeros gives $J(R)\ge D\log(R/q)$, since $\sum_i -\log\abs{\alpha_i}$ is the logarithm of the leading coefficient. Since $J(R)\le1+C(R)\log R$ for $R\ge1$,
+\[
+ D\left(1-\frac{\log q}{bn}\right)-\frac{1}{bn}\le C(e^{bn})\le D .
+\]
+For fixed $b\ge3$ the ratio to $D$ stays bounded away from zero. This finishes Proposition~\ref{counter}. The example leaves open arguments using the full Euclidean geometry or the exact numerical values specific to its coefficients.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The supplementary programs check finite tree and graph identities, circle coefficients, overlap integrals, inequalities between scales and small partition models. A Lean file checks the finite weighted insertion inequality used in Lemma~\ref{insertion}. It does not formalize any of the main theorems.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ACFK}
+M.~Ab\'ert, P.~Csikv\'ari, P.~Frenkel and G.~Kun.
+Matchings in Benjamini--Schramm convergent graph sequences.
+\emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 4197--4218.
+\doi{10.1090/tran/6464}. \arxiv{1405.3271v2}.
+
+\bibitem{BCCT}
+J.~Bennett, A.~Carbery, M.~Christ and T.~Tao.
+The Brascamp--Lieb inequalities: finiteness, structure and extremals.
+\emph{Geom. Funct. Anal.} \textbf{17} (2007), 1343--1415.
+\doi{10.1007/s00039-007-0619-6}.
+
+\bibitem{BI}
+D.~Brydges and J.~Imbrie. Branched polymers and dimensional reduction.
+\emph{Ann. of Math.} \textbf{158} (2003), 1019--1039.
+\doi{10.4007/annals.2003.158.1019}. \arxiv{math-ph/0107005v2}.
+
+\bibitem{CF}
+P.~Csikv\'ari and P.~E.~Frenkel.
+Benjamini--Schramm continuity of root moments of graph polynomials.
+\emph{European J. Combin.} \textbf{52} (2016), 302--320.
+\doi{10.1016/j.ejc.2015.07.009}.
+
+\bibitem{DC}
+J.~Dall and M.~Christensen. Random geometric graphs.
+\emph{Phys. Rev. E} \textbf{66} (2002), 016121.
+\doi{10.1103/PhysRevE.66.016121}.
+
+\bibitem{Davis}
+L.~K.~Davis. Geometric decomposition of the $d$-dimensional hard-sphere partition function.
+\emph{EPL} (2026). \doi{10.1093/epl/afdag007}. \arxiv{2606.16483v2}.
+
+\bibitem{FPS}
+R.~Fern\'andez, A.~Procacci and B.~Scoppola.
+The analyticity region of the hard sphere gas. Improved bounds.
+\emph{J. Stat. Phys.} \textbf{128} (2007), 1139--1143.
+\doi{10.1007/s10955-007-9352-7}. \arxiv{0705.1658v1}.
+
+\bibitem{FRW}
+H.~L.~Frisch, N.~Rivier and D.~Wyler.
+Classical hard-sphere fluid in infinitely many dimensions.
+\emph{Phys. Rev. Lett.} \textbf{54} (1985), 2061--2063.
+\doi{10.1103/PhysRevLett.54.2061}.
+
+\bibitem{GJ}
+A.~G\"obel, M.~Jenssen, M.~Michelen, M.~Pappik, W.~Perkins and L.~Schiller.
+Uniqueness, analyticity and mixing for Gibbs point processes via spectral gaps.
+Preprint (2026). \arxiv{2606.28009v1}.
+
+\bibitem{G}
+J.~Groeneveld. Two theorems on classical many-particle systems.
+\emph{Phys. Lett.} \textbf{3} (1962), 50--51.
+\doi{10.1016/0031-9163(62)90198-1}.
+
+\bibitem{Jansen}
+S.~Jansen. Cluster expansions for Gibbs point processes.
+\emph{Adv. Appl. Probab.} \textbf{51} (2019), 1129--1178.
+\doi{10.1017/apr.2019.46}.
+
+\bibitem{JK}
+S.~Jansen and L.~Kolesnikov. Cluster expansions: necessary and sufficient convergence conditions.
+\emph{J. Stat. Phys.} \textbf{189} (2022). \doi{10.1007/s10955-022-02992-6}.
+
+\bibitem{JJP}
+M.~Jenssen, F.~Joos and W.~Perkins. On the hard sphere model and sphere packings in high dimensions.
+\emph{Forum Math. Sigma} \textbf{7} (2019).
+\doi{10.1017/fms.2018.25}. \arxiv{1707.00476v2}.
+
+\bibitem{JP}
+K.~Joag-Dev and F.~Proschan. Negative association of random variables with applications.
+\emph{Ann. Statist.} \textbf{11} (1983), 286--295.
+\doi{10.1214/aos/1176346079}.
+
+\bibitem{MP}
+M.~Michelen and W.~Perkins. Analyticity for classical gasses via recursion.
+\emph{Comm. Math. Phys.} \textbf{399} (2023), 367--388.
+\doi{10.1007/s00220-022-04559-8}.
+
+\bibitem{NF}
+T.~X.~Nguyen and R.~Fern\'andez.
+Convergence of cluster and virial expansions for repulsive classical gases.
+\emph{J. Stat. Phys.} \textbf{179} (2020), 448--484.
+\doi{10.1007/s10955-020-02536-w}. \arxiv{1909.13257v1}.
+
+\bibitem{Pe}
+O.~Penrose. Convergence of fugacity expansions for fluids and lattice gases.
+\emph{J. Math. Phys.} \textbf{4} (1963), 1312--1320.
+\doi{10.1063/1.1703906}.
+
+\bibitem{PY}
+A.~Procacci and S.~A.~Yuhjtman.
+Convergence of Mayer and virial expansions and the Penrose tree-graph identity.
+\emph{Lett. Math. Phys.} \textbf{107} (2017), 31--46.
+\doi{10.1007/s11005-016-0918-7}. \arxiv{1508.07379v2}.
+
+\bibitem{SYZ}
+R.~Song, Y.~Yin and J.~Zhao.
+Counting hypergraph matchings up to uniqueness threshold.
+\emph{Inform. and Comput.} \textbf{266} (2019), 75--96.
+\doi{10.1016/j.ic.2019.02.001}.
+
+\bibitem{WWF}
+J.-C.~Wan, Y.~Wang and Y.-Z.~Fan.
+A hypergraph Heilmann--Lieb theorem.
+\emph{Proc. Amer. Math. Soc.} \textbf{154} (2026), 1479--1493.
+\doi{10.1090/proc/17568}. \arxiv{2206.09558v3}.
+\end{thebibliography}
+
+\end{document}
