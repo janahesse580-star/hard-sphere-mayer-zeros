@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: Please cite the preprint and the version of the accompanying computational materials that you used.
+type: software
+title: Uniform Mayer coefficients and partition function zeros for high-dimensional hard spheres
+authors:
+- name: janahesse580
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/janahesse580-star/hard-sphere-mayer-zeros
+url: https://github.com/janahesse580-star/hard-sphere-mayer-zeros/releases/tag/v1.0.0
+license:
+- Apache-2.0
+- CC-BY-4.0
+keywords:
+- hard spheres
+- Mayer expansion
+- cluster coefficients
+- partition function zeros
+- high dimensions
+- sphere packing
+- hypergraph matchings
+doi: 10.5281/zenodo.25689994
+identifiers:
+- type: doi
+  value: 10.5281/zenodo.25689994
+  description: Version 1.0.0 of the preprint and computational materials
+preferred-citation:
+  type: article
+  title: Uniform Mayer coefficients and partition function zeros for high-dimensional hard spheres
+  authors:
+  - name: janahesse580
+  year: 2026
+  url: https://github.com/janahesse580-star/hard-sphere-mayer-zeros/releases/tag/v1.0.0
+  status: preprint
+  doi: 10.5281/zenodo.25689994
