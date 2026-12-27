@@ -1,0 +1,10 @@
+vertices graphs connected trees wedges siblings cases strict
+2 2 1 1 0 0 1 0
+3 8 4 3 3 1 6 0
+4 64 38 16 36 12 128 64
+5 1024 728 125 450 150 8000 6990
+6 32768 26704 1296 6480 2160 1327104 1305828
+totals (graphs, tree-chord pairs) 33866 1335239
+exact circle coefficients 348
+strict scale inequalities verified
+PASS

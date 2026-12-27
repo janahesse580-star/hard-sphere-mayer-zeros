@@ -1,0 +1,8 @@
+Tree identities passed for 7 parameter pairs through order 35
+N,d,k,systems,capacities 6 3 2 120 [2, 3]
+N,d,k,systems,capacities 6 5 3 715 [1, 2]
+N,d,k,systems,capacities 8 3 2 5565 [2, 3, 4]
+N,d,k,systems,capacities 8 3 4 630 [1, 2]
+N,d,k,systems,capacities 9 3 3 39340 [2, 3]
+Partition models through order 20 46370
+All exact checks passed

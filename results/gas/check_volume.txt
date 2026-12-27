@@ -1,0 +1,6 @@
+d K period mesh spacingSquared unique tied checks
+1 4 8 1 4 210 302 630
+2 3 6 1 5 822 474 2466
+2 4 8 2 16 990 3106 2970
+3 3 6 2 8 114 615 342
+PASS. Ties counted and excluded from the injection test.
