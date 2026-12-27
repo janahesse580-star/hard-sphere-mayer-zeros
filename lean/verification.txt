@@ -1,0 +1,7 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Insertion.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.conditional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.log_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS five axiom reports. Scope limited to the finite insertion estimate.
